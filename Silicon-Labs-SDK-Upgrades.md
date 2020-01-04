@@ -63,9 +63,9 @@ git checkout questions
 3. Fetch from the assignments base public remote using `git fetch assignments-base-public`
 4. Checkout the silicon labs latest branch updated above using `git checkout --track assignments-base-public/silicon-labs-latest`
 5. Make a new branch for the sdk merge using `git checkout -b sdk-<version>-bluetooth-sdk-<version>`.
-6. Merge master into this branch using `git merge master`
+6. Merge the assignments-complete-base branch into this branch using `git merge assignments-complete-base`
 7. Fix any merge issues. Use `git checkout silicon-labs-latest -- <file>` to use the file as-is from silicon labs
-8. Create a pull request for this branch.
+8. Create a pull request for this branch targeting assignments-complete-base.
 9. Test on hardware.
 10. Complete pull request.
-11. Merge master into each assignment-complete branch, fixing any merge issues, and testing to make sure assignments still build/run successfully.
+11. Merge assignments-complete-base into each assignment-complete branch, fixing any merge issues, and testing to make sure assignments still build/run successfully.
