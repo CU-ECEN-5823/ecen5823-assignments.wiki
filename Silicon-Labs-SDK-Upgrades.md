@@ -52,10 +52,15 @@ git checkout questions
 9. Fix any remaining build errors, by copying in necessary files from the SDK directories using `copy-emlib-files.sh`, adding include paths, or making any other changes based on the changes made between SDK versions.
 10. Make a commit with the changes to support build on this SDK version and push to the ecen5823-assignments branch silicon-labs-latest.
 12. Make a new branch for the sdk merge using `git checkout -b sdk-<version>-bluetooth-sdk-<version>`.
-13. Merge master into this branch using `git merge master`, create a pull request for this branch.
-11. Test on hardware.
-13. Complete pull request.
-14. Merge master into each assignment branch on ecen5823-assignment-base, fixing any merge issues.
+13. Merge master into this branch using `git merge master`, create a pull request for this branch targeting the `master` branch.
+14. Test on hardware.
+15. Complete pull request.
+16. Checkout the assignment9 branch, checkout to a <previous-semester>-assignment9 branch and push to the git repo.  This will save the full commit history for a given semester in this branch.
+17. Checkout the assignment2 branch.
+18. Rebase on the master branch using `git rebase master`
+  * Fix any conflicts.  Use `git rebase --skip` to skip applying patches which change project files (if needed, these changes should be made to the project file, ideally in earlier branches).
+19. Repeat the steps above for assignment3 to assignment9 branch, rebasing on the previous assignment branch `git rebase assignmentX` where X is the previous assignment branch.
+20. Force push each assignment branch using `git push -f origin assignmentX` for assignment branches 2 through 9
 
 # Upgrading Private Assignment Solution Repository
 1. Clone the ecen5823-assignments-complete-private repository
@@ -68,4 +73,10 @@ git checkout questions
 8. Create a pull request for this branch targeting assignments-complete-base.
 9. Test on hardware.
 10. Complete pull request.
-11. Merge assignments-complete-base into each assignment-complete branch, fixing any merge issues, and testing to make sure assignments still build/run successfully.
+11. Checkout the assignment9-complete branch, checkout to a <previous-semester>-assignment9-complete branch and push to the git repo.  This will save the full commit history for a given semester in this branch.
+12. Checkout the assignment2-complete branch.
+13. Rebase on the master branch using `git rebase assignments-complete-base`
+  * Fix any conflicts.  Use `git rebase --skip` to skip applying patches which change project files (if needed, these changes should be made to the project file, ideally in earlier branches).
+14. Test the assignment branch to ensure it still works properly.
+15. Repeat the steps above for assignment3 to assignment9 branch, rebasing on the previous assignment branch `git rebase assignmentX-complete` where X is the previous assignment branch.
+16. Force push each assignment branch using `git push -f origin assignmentX-complete` for assignment complete branches 2 through 9
