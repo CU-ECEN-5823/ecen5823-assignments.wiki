@@ -55,7 +55,7 @@ git checkout questions
 13. Merge master into this branch using `git merge master`, create a pull request for this branch targeting the `master` branch.
 14. Test on hardware.
 15. Complete pull request.
-16. Checkout the assignment9 branch, checkout to a <previous-semester>-assignment9 branch and push to the git repo.  This will save the full commit history for a given semester in this branch.
+16. Checkout the assignment9 branch, checkout to a *previous-semester*-assignment9 branch and push to the git repo.  This will save the full commit history for a given semester in this branch.
 17. Checkout the assignment2 branch.
 18. Rebase on the master branch using `git rebase master`
   * Fix any conflicts.  Use `git rebase --skip` to skip applying patches which change project files (if needed, these changes should be made to the project file, ideally in earlier branches).
