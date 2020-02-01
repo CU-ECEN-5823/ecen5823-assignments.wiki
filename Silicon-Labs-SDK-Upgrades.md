@@ -50,16 +50,18 @@ git checkout questions
 "${workspace_loc:/${ProjName}/platform/middleware/glib/glib}"
 ```
 9. Fix any remaining build errors, by copying in necessary files from the SDK directories using `copy-emlib-files.sh`, adding include paths, or making any other changes based on the changes made between SDK versions.
+* Turn on any desired .cproject settings, including turning on all compile warnings with -Wall -Werror
 10. Make a commit with the changes to support build on this SDK version and push to the ecen5823-assignments branch silicon-labs-latest.
 12. Make a new branch for the sdk merge using `git checkout -b sdk-<version>-bluetooth-sdk-<version>`.
 13. Merge master into this branch using `git merge master`, create a pull request for this branch targeting the `master` branch.
 14. Test on hardware.
 15. Complete pull request.
 16. Checkout the assignment9 branch, checkout to a *previous-semester*-assignment9 branch and push to the git repo.  This will save the full commit history for a given semester in this branch.
-17. Checkout the assignment2 branch.
-18. Rebase on the master branch using `git rebase master`
-  * Fix any conflicts.  Use `git rebase --skip` to skip applying patches which change project files (if needed, these changes should be made to the project file, ideally in earlier branches).
-19. Repeat the steps above for assignment3 to assignment9 branch, rebasing on the previous assignment branch `git rebase assignmentX` where X is the previous assignment branch.
+17. Checkout the assignment2 branch.  Look at the history to find the commit corresponding to the previous merge of the sdk, and prepare a patch set for all changes added using `git format-patch <commit_hash_corresponding_to_previous_sdk_merge>`
+18. Force the assignment2 branch to match master with `git reset --hard master` This puts your working brach
+19. Run `git am -3 *.patch`.  This re-applies the patches which were used to implement the assignment on the previous SDK on top of the new SDK.
+  * Fix any conflicts.  Use `git am --skip` to skip applying patches which change project files (if needed, these changes should be made to the project file, ideally in earlier branches).
+19. Repeat the steps above for assignment3 to assignment9 branch, creating patches based on `git format-patch <commit_hash_corresponding_to_previous_assignment> then forcing to rebased assignment with `git reset --hard <previous_assignment_rebased_branch>` then `git am -3 *.patch`.
 20. Force push each assignment branch using `git push -f origin assignmentX` for assignment branches 2 through 9
 
 # Upgrading Private Assignment Solution Repository
@@ -73,10 +75,4 @@ git checkout questions
 8. Create a pull request for this branch targeting assignments-complete-base.
 9. Test on hardware.
 10. Complete pull request.
-11. Checkout the assignment9-complete branch, checkout to a <previous-semester>-assignment9-complete branch and push to the git repo.  This will save the full commit history for a given semester in this branch.
-12. Checkout the assignment2-complete branch.
-13. Rebase on the master branch using `git rebase assignments-complete-base`
-  * Fix any conflicts.  Use `git rebase --skip` to skip applying patches which change project files (if needed, these changes should be made to the project file, ideally in earlier branches).
-14. Test the assignment branch to ensure it still works properly.
-15. Repeat the steps above for assignment3 to assignment9 branch, rebasing on the previous assignment branch `git rebase assignmentX-complete` where X is the previous assignment branch.
-16. Force push each assignment branch using `git push -f origin assignmentX-complete` for assignment complete branches 2 through 9
+11. Complete rebase of each branch as described above.
