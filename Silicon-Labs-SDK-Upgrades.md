@@ -61,7 +61,7 @@ git checkout questions
 18. Force the assignment2 branch to match master with `git reset --hard master` This puts your working brach
 19. Run `git am -3 *.patch`.  This re-applies the patches which were used to implement the assignment on the previous SDK on top of the new SDK.
   * Fix any conflicts.  Use `git am --skip` to skip applying patches which change project files (if needed, these changes should be made to the project file, ideally in earlier branches).
-19. Repeat the steps above for assignment3 to assignment9 branch, creating patches based on `git format-patch <commit_hash_corresponding_to_previous_assignment> then forcing to rebased assignment with `git reset --hard <previous_assignment_rebased_branch>` then `git am -3 *.patch`.
+19. Repeat the steps above for assignment3 to assignment9 branch, creating patches based on `git format-patch <commit_hash_corresponding_to_previous_assignment>` then forcing to rebased assignment with `git reset --hard <previous_assignment_rebased_branch>` then `git am -3 *.patch`.
 20. Force push each assignment branch using `git push -f origin assignmentX` for assignment branches 2 through 9
 
 # Upgrading Private Assignment Solution Repository
