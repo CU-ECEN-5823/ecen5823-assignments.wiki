@@ -39,11 +39,10 @@ cp -r ../ecen5823-assignments-simplicity-studio-latest-empty/.cproject .
 ```
 5. Checkout the files specific to ECEN5823 from the current master branch
 ```
-git checkout src questions LICENSE README.md
-git checkout questions
+git checkout master -- src questions LICENSE README.md
 ```
 6. Copy the emlib files from the latest silicon labs SDK installation directory.  Set the path appropriately in `copy-emlib-files.sh` based on the latest SDK version and path to Silicon Labs installation directory, then run using git bash.
-7. At this point you can use `git show` and `git ls-files -d` to sanity check that you've included the appropriate files from the SiliconLabs SDK directories to match the files already in the master branch of the repository.  Add any needed additional files/paths to the `copy-emlib-files.sh` script and re-run as necessary.
+7. At this point you can use `git show` and `git ls-files -d` to sanity check that you've included the appropriate files from the SiliconLabs SDK directories to match the files already in the master branch of the repository.  `git ls-files -d` will show you a list of files you deleted with your `rm -rf *` step which weren't a part of running copy-emlib-files.sh or the copy from latest empty project.  Add any needed additional files/paths to the `copy-emlib-files.sh` script to copy from the silicon labs latest SDK and re-run as necessary.
 8. In hal-config.h, add a line to the header #include list `#include src/hal-config-ecen5823.h` to pull in ecen5823 specific HAL content (specifically display support).
 9. Try a build.  The first build will probably fail due to missing paths to header files for the files added by `copy-emlib-files.sh`.  Add these paths in the "Project Properties->C/C++ Build->Settings->GNU ARM C Compiler->Includes->Include Paths" configuration, making sure to use relative paths based on workspace and project location.  Here are the paths you need to add as of SDK version 2.7
 ```
