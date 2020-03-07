@@ -57,12 +57,13 @@ git checkout questions
 14. Test on hardware.
 15. Complete pull request.
 16. Checkout the assignment9 branch, checkout to a *previous-semester*-assignment9 branch and push to the git repo.  This will save the full commit history for a given semester in this branch.
-17. Checkout the assignment2 branch.  Look at the history to find the commit corresponding to the previous merge of the sdk, and prepare a patch set for all changes added using `git format-patch <commit_hash_corresponding_to_previous_sdk_merge>`
-18. Force the assignment2 branch to match master with `git reset --hard master` This puts your working brach
-19. Run `git am -3 *.patch`.  This re-applies the patches which were used to implement the assignment on the previous SDK on top of the new SDK.
-  * Fix any conflicts.  Use `git am --skip` to skip applying patches which change project files (if needed, these changes should be made to the project file, ideally in earlier branches).
-19. Repeat the steps above for assignment3 to assignment9 branch, creating patches based on `git format-patch <commit_hash_corresponding_to_previous_assignment>` then forcing to rebased assignment with `git reset --hard <previous_assignment_rebased_branch>` then `git am -3 *.patch`.
-20. Force push each assignment branch using `git push -f origin assignmentX` for assignment branches 2 through 9
+17. Checkout the assignment2 branch.  Look at the history to find the commit corresponding to the previous merge of the sdk for assignment 1, and prepare a patch set for all changes added to assignment 1 in order to implement assignment 2 using `git format-patch <commit_hash_corresponding_to_previous_sdk_merge_for_assignment1>`
+18. Force the working assignment2 branch to match the rebased assignment1 branch with `git reset --hard assignment1`.
+19. Run `git am -3 *.patch`.  This re-applies the patches which were used to implement assignment2 on the previous SDK on top of the assignment 1 implementation for the new SDK.
+  * Fix any conflicts.  Use `git am --skip` to skip applying patches which change project files (if needed, these changes should be made to the project file in a new commit, ideally in earlier branches).
+19. Delete patch files with rm *.patch
+20. Repeat the steps above for assignment3 to assignment9 branch, creating patches based on `git format-patch <commit_hash_corresponding_to_previous_assignment>` then forcing to rebased assignment with `git reset --hard <previous_assignment_rebased_branch>` then `git am -3 *.patch`.
+21. Force push each assignment branch using `git push -f origin assignmentX` for assignment branches 2 through 9
 
 # Upgrading Private Assignment Solution Repository
 1. Clone the ecen5823-assignments-complete-private repository
