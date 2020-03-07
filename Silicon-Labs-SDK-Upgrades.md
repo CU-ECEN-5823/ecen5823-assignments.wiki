@@ -20,9 +20,11 @@ Next, we are going to use Simplicity Studio to create a new ecen5823-assignments
 ## Use Project Setup for BRD4014A and part EFR32BG13P632F512GM48 With Latest GNU ARM Toolchain
 ![image](https://user-images.githubusercontent.com/227565/71769782-8b227800-2ee2-11ea-869c-090ce2a5ef4d.png)
 
-# Close the project in Simplicity Studio
-# Remove the project from simplicity studio (we will replace with our existing project below - and using the same name will cause conflicts).  Do not delete the contents on disk.
-# Rename the directory (not the project in Simplicity Studio, just the corresponding directory on the filesystem) ecen5823-assignments-simplicity-studio-latest-empty to avoid conflicts with the following steps.
+# Finishing Initial Project Setup
+
+1. Close the project in Simplicity Studio
+2. Remove the project from simplicity studio (we will replace with our existing project below - and using the same name will cause conflicts).  Do not delete the contents on disk.
+3. Rename the directory (not the project in Simplicity Studio, just the corresponding directory on the filesystem) ecen5823-assignments-simplicity-studio-latest-empty to avoid conflicts with the following steps.
 
 # Setting Up Existing ecen5823-assignments repo
 
