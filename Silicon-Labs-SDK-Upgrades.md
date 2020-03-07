@@ -51,7 +51,7 @@ git checkout master -- src questions LICENSE README.md
 "${workspace_loc:/${ProjName}/platform/middleware/glib/glib}"
 ```
 9. Fix any remaining build errors, by copying in necessary files from the SDK directories using `copy-emlib-files.sh`, adding include paths, or making any other changes based on the changes made between SDK versions.
-* Turn on any desired .cproject settings, including turning on all compile warnings with -Wall -Werror
+* Turn on any desired .cproject settings, including turning on all compile warnings with -Wall -Werror (see the Properties->C/C++ Build->Settings->GNU ARM C Compiler->Warnings page.
 10. Make a commit with the changes to support build on this SDK version and push to the ecen5823-assignments branch silicon-labs-latest.
 12. Make a new branch for the sdk merge using `git checkout -b sdk-<version>-bluetooth-sdk-<version>`.
 13. Merge master into this branch using `git merge master`, create a pull request for this branch targeting the `master` branch.
