@@ -1,1 +1,1 @@
-Welcome to the ecen5823-assignments wiki!
+See instructions for upgrading to support a new version of silicon labs SDK at https://github.com/CU-ECEN-5823/ecen5823-assignments/wiki/Silicon-Labs-SDK-Upgrades
